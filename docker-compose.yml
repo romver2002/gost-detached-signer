@@ -1,0 +1,12 @@
+services:
+  crypto:
+    build:
+      context: .
+      dockerfile: Dockerfile.crypto
+    volumes:
+      - ./containers:/in  # Без :ro
+      - ./certs:/certs
+      - ./out:/out
+      - ./:/work
+    working_dir: /work
+    command: ["/bin/sh", "-c", "while true; do sleep 1; done"]  # Для удержания контейнера

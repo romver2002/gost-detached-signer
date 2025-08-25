@@ -1,0 +1,96 @@
+# OS
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+build/
+dist/
+.eggs/
+*.egg-info/
+pip-wheel-metadata/
+site/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.pytest_cache/
+.mypy_cache/
+.pyre/
+.pytype/
+.ipynb_checkpoints
+
+# Environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+env/
+.python-version
+
+# Editors/IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs, temp, backups
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+**/backup*/
+*.key.backup
+
+# Docker
+.docker/
+docker-data/
+docker/volumes/
+docker-compose.override.yml
+
+# Project-specific sensitive data (keep dirs, ignore contents)
+certs/**
+!certs/.gitkeep
+containers/**
+!containers/.gitkeep
+out/**
+!out/.gitkeep
+
+# Keys & certificates
+*.pem
+*.key
+*.der
+*.cer
+*.crt
+*.pfx
+*.p12
+*.pkcs12
+*.jks
+*.keystore
+*.asc
+
+# Crypto artifacts
+*.sig
+*.cms
+*.b64
+
+# Documents (avoid committing real docs)
+*.pdf
+*.doc
+*.docx
+*.DOCX
+*.rtf
+
+# Repo-specific generated files
+pub_from_priv.txt
+pub_from_sig.txt
+signature_creation_commands.txt
+

@@ -1,0 +1,30 @@
+# syntax=docker/dockerfile:1
+# Используем Debian Bullseye: там есть OpenSSL 1.1 и libengine-gost-openssl1.1
+FROM debian:bullseye AS build
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential ca-certificates git \
+    libssl-dev libengine-gost-openssl1.1 openssl && \
+    rm -rf /var/lib/apt/lists/*
+
+WORKDIR /src
+# Собираем decrypto-pro
+RUN git clone https://github.com/vitalif/decrypto-pro.git . && make
+
+# Лёгкий рантайм
+FROM debian:bullseye-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates openssl libengine-gost-openssl1.1 && \
+    rm -rf /var/lib/apt/lists/*
+
+# бинарник decrypto-pro
+COPY --from=build /src/decrypto-pro /usr/local/bin/decrypto-pro
+
+# удобные каталоги
+RUN mkdir -p /in /out /certs /work
+WORKDIR /work
+
+# По умолчанию — интерактивный шелл, чтобы можно было вызывать нужные команды
+ENTRYPOINT ["/bin/bash"]
+
